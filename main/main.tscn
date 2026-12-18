@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://i3wibwaevu14"]
+
+[ext_resource type="Script" uid="uid://i8nlq61xosdk" path="res://main/main.gd" id="1_53q0u"]
+
+[node name="Main" type="Node2D" unique_id=314570137]
+y_sort_enabled = true
+script = ExtResource("1_53q0u")
+
+[node name="World" type="Node2D" parent="." unique_id=1383176166]
+y_sort_enabled = true

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://d1rpktchpme5x"]
+
+[ext_resource type="AudioStream" uid="uid://dldx370200rcr" path="res://assets/sound/background_2.ogg" id="1_3dxcu"]
+[ext_resource type="Script" uid="uid://cyrjlnwtgoq0p" path="res://scenes/world/randomforest.gd" id="1_xum8l"]
+[ext_resource type="PackedScene" uid="uid://dsiufd27um3cl" path="res://scenes/characters/cow.tscn" id="2_0wo6l"]
+[ext_resource type="TileSet" uid="uid://jbwuodrro3sk" path="res://assets/tilesets/water.tres" id="2_xum8l"]
+[ext_resource type="TileSet" uid="uid://rj78o3u0x1xp" path="res://ground-tileset-autotiles.tres" id="4_xum8l"]
+[ext_resource type="Texture2D" uid="uid://dbtqvlmwufwxo" path="res://assets/objects/grass_biom.png" id="5_xum8l"]
+[ext_resource type="PackedScene" uid="uid://epqcuai30rpu" path="res://scenes/items/teleport.tscn" id="6_7cjdx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7cjdx"]
+texture = ExtResource("5_xum8l")
+0:0/size_in_atlas = Vector2i(1, 2)
+0:0/0 = 0
+0:0/0/y_sort_origin = 8
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(6.0252647, 0, 6.205124, 4.136751, 2.428093, 5.3957634, 2.2482338, 11.690819, -2.2482357, 11.151241, -2.607952, 5.215904, -6.2051277, 4.136751, -6.384985, 0.35971832)
+1:0/size_in_atlas = Vector2i(2, 2)
+1:0/0 = 0
+1:0/0/y_sort_origin = 8
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(11.600887, 0.35971832, 10.341877, 6.4749146, 4.226679, 6.4749146, 4.226679, 14.208841, -3.507246, 15.108133, -3.6871052, 8, -11.600889, 5.215904, -11.241172, 0)
+3:0/size_in_atlas = Vector2i(2, 2)
+3:0/0 = 0
+3:0/0/y_sort_origin = 8
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(11.600887, 0.35971832, 10.341877, 6.4749146, 4.226679, 6.4749146, 4.226679, 14.208841, -3.507246, 15.108133, -3.6871052, 8, -11.600889, 5.215904, -11.241172, 0)
+
+[sub_resource type="TileSet" id="TileSet_xum8l"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_7cjdx")
+
+[node name="Randomforest" type="Node2D" unique_id=492364437]
+y_sort_enabled = true
+script = ExtResource("1_xum8l")
+size = Vector2i(50, 50)
+random_type = 1
+creature = ExtResource("2_0wo6l")
+ncreatures = 10
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=521459576]
+stream = ExtResource("1_3dxcu")
+autoplay = true
+
+[node name="Water" type="TileMapLayer" parent="." unique_id=90315039]
+tile_set = ExtResource("2_xum8l")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1940109194]
+tile_set = ExtResource("4_xum8l")
+
+[node name="Decorations" type="TileMapLayer" parent="." unique_id=886908322]
+y_sort_enabled = true
+tile_set = SubResource("TileSet_xum8l")
+
+[node name="Creatures" type="Node2D" parent="." unique_id=916862494]
+
+[node name="Teleport" parent="." unique_id=1329991434 instance=ExtResource("6_7cjdx")]
+destination = "meadow"
