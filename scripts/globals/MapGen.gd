@@ -116,3 +116,68 @@ func _get_free_cells_biggest_area(map: Array[Array]) -> Array[Vector2i]:
 			max_area = area
 	
 	return areas[max_area_lbl]
+
+
+func _find_root(parent: Array[int], cell: int) -> int:
+	while parent[cell] != cell:
+		cell = parent[cell]
+
+	return cell
+
+
+func _kruskal(size: Vector2i) -> Array[Array]:
+	var map: Array[Array] = _empty_map(size)
+
+	# клетки лабиринта
+	for y in range(1, size.y - 1, 2):
+		for x in range(1, size.x - 1, 2):
+			map[y][x] = 1
+
+	# список стен между соседними клетками
+	var walls: Array[Vector4i] = []
+
+	for y in range(1, size.y - 1, 2):
+		for x in range(1, size.x - 1, 2):
+
+			# стена справа
+			if x + 2 < size.x - 1:
+				walls.append(Vector4i(x, y, x + 2, y))
+
+			# стена снизу
+			if y + 2 < size.y - 1:
+				walls.append(Vector4i(x, y, x, y + 2))
+
+	# перемешивать стены
+	walls.shuffle()
+
+	# массив групп клеток
+	var cells_x = int((size.x - 1) / 2)
+	var cells_y = int((size.y - 1) / 2)
+
+	var parent: Array[int] = []
+
+	for i in range(cells_x * cells_y):
+		parent.append(i)
+
+	# Проверяем стены
+	for wall in walls:
+		var x1 = wall.x
+		var y1 = wall.y
+		var x2 = wall.z
+		var y2 = wall.w
+
+		var cell1 = int((y1 - 1) / 2) * cells_x + int((x1 - 1) / 2)
+		var cell2 = int((y2 - 1) / 2) * cells_x + int((x2 - 1) / 2)
+
+		var root1 = _find_root(parent, cell1)
+		var root2 = _find_root(parent, cell2)
+
+		# если клетки еще не соединены, то убираем стену между клетками и объединяем
+		if root1 != root2:
+			var middle_x = int((x1 + x2) / 2)
+			var middle_y = int((y1 + y2) / 2)
+
+			map[middle_y][middle_x] = 1
+			parent[root1] = root2
+
+	return map

@@ -1,6 +1,6 @@
 extends Node2D
 
-enum RandomType {Random, Perlin}
+enum RandomType {Random, Perlin, Kruskal}
 
 @export var size: Vector2i = Vector2i(100,100)
 @export var random_type: RandomType = RandomType.Random
@@ -27,9 +27,19 @@ func _place_teleport():
 func _ready() -> void: 
 	#map = MapGen._empty_map(size)
 	match random_type:
-		RandomType.Random: map = MapGen._random(size)
-		RandomType.Perlin: map = MapGen._perlin(size)
-	MapGen._decorate(map, 0.1)
+		RandomType.Random:
+			map = MapGen._random(size)
+
+		RandomType.Perlin:
+			map = MapGen._perlin(size)
+
+		RandomType.Kruskal:
+			map = MapGen._kruskal(size)
+
+	# без деревьев
+	if random_type != RandomType.Kruskal:
+		MapGen._decorate(map, 0.1)
+
 	_render(map)
 	_place_teleport()
 	for i in ncreatures:
